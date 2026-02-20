@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} — Sign Language</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background: #f5f5f5; color: #171717; min-height: 100vh; display: flex; }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 240px;
+            background: #fff;
+            border-right: 1px solid #e5e5e5;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-brand {
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .sidebar-brand h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #171717;
+            letter-spacing: -0.3px;
+        }
+        .sidebar-brand span {
+            font-size: 11px;
+            color: #a3a3a3;
+            font-weight: 500;
+        }
+
+        .sidebar-nav {
+            padding: 12px 0;
+            flex: 1;
+        }
+        .sidebar-nav .nav-section {
+            padding: 8px 20px 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a3a3a3;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            color: #525252;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.1s ease, color 0.1s ease;
+        }
+        .sidebar-nav a:hover {
+            background: #fafafa;
+            color: #171717;
+        }
+        .sidebar-nav a.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .sidebar-nav a .icon {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 12px;
+            color: #a3a3a3;
+        }
+        .sidebar-footer a {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .sidebar-footer .user-name {
+            color: #525252;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* ── Main Content ── */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .topbar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #171717;
+        }
+        .topbar .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar .btn {
+            padding: 7px 18px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        .btn-outline {
+            background: #fff;
+            color: #525252;
+            border: 1px solid #e5e5e5;
+        }
+        .btn-outline:hover {
+            background: #fafafa;
+        }
+
+        .content {
+            padding: 24px 28px;
+        }
+
+        /* ── Utilities ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 18px;
+        }
+        .stat-card .stat-label {
+            font-size: 11px;
+            color: #a3a3a3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .stat-card .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #171717;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .card-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 13px;
+            font-weight: 600;
+            color: #525252;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .card-body {
+            padding: 18px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.data-table th {
+            text-align: left;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #a3a3a3;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        table.data-table td {
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #404040;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        table.data-table tr:hover {
+            background: #fafafa;
+        }
+        table.data-table a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        table.data-table a:hover {
+            text-decoration: underline;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .tag-green { background: #dcfce7; color: #16a34a; }
+        .tag-amber { background: #fef3c7; color: #d97706; }
+        .tag-red { background: #fee2e2; color: #dc2626; }
+        .tag-blue { background: #eff6ff; color: #2563eb; }
+        .tag-gray { background: #f5f5f5; color: #525252; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a3a3a3;
+            font-size: 14px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .progress-bar-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .progress-bar-row .pb-label {
+            width: 80px;
+            font-size: 13px;
+            color: #525252;
+            font-weight: 500;
+        }
+        .progress-bar-row .pb-track {
+            flex: 1;
+            height: 8px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+        .progress-bar-row .pb-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+        .progress-bar-row .pb-count {
+            font-size: 13px;
+            color: #737373;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: right;
+        }
+        .fill-blue { background: #2563eb; }
+        .fill-green { background: #16a34a; }
+        .fill-amber { background: #d97706; }
+        .fill-purple { background: #7c3aed; }
+        .fill-red { background: #dc2626; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>Sign Language</h1>
+            <span>Admin Panel</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">Main</div>
+            <a href="{% url 'panel:dashboard' %}" class="{% if page == 'dashboard' %}active{% endif %}">
+                <span class="icon">📊</span> Dashboard
+            </a>
+
+            <div class="nav-section">Content</div>
+            <a href="{% url 'panel:lessons' %}" class="{% if page == 'lessons' %}active{% endif %}">
+                <span class="icon">📚</span> Lessons
+            </a>
+            <a href="{% url 'panel:quizzes' %}" class="{% if page == 'quizzes' %}active{% endif %}">
+                <span class="icon">❓</span> Quizzes
+            </a>
+
+            <div class="nav-section">Analytics</div>
+            <a href="{% url 'panel:results' %}" class="{% if page == 'results' %}active{% endif %}">
+                <span class="icon">📈</span> Results
+            </a>
+            <a href="{% url 'panel:users' %}" class="{% if page == 'users' %}active{% endif %}">
+                <span class="icon">👥</span> Users
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-name">{{ request.user.username }}</div>
+            <a href="/admin/logout/">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <div class="topbar">
+            <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+            <div class="topbar-right">
+                {% block topbar_actions %}{% endblock %}
+            </div>
+        </div>
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

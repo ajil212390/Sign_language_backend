@@ -1,0 +1,637 @@
+/* ============================================
+   SIGN LANGUAGE ADMIN — CLASSIC MINIMALIST
+   ============================================ */
+
+:root {
+    --white: #ffffff;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-400: #a3a3a3;
+    --gray-500: #737373;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #171717;
+    --black: #0a0a0a;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --green: #16a34a;
+    --red: #dc2626;
+    --amber: #d97706;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+    font-family: var(--font) !important;
+}
+
+body {
+    background: var(--gray-50) !important;
+    color: var(--gray-900) !important;
+    margin: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+#header {
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--gray-200) !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+#branding {
+    padding: 16px 24px !important;
+}
+
+#site-name a {
+    color: var(--gray-900) !important;
+    text-decoration: none !important;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* ── Top Nav ── */
+.top-nav-bar {
+    background: var(--white);
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.top-nav-bar .nav-link {
+    color: var(--gray-500) !important;
+    text-decoration: none !important;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.top-nav-bar .nav-link:hover {
+    color: var(--gray-900) !important;
+    border-bottom-color: var(--gray-300);
+}
+
+/* ── User Tools ── */
+#user-tools {
+    padding: 10px 24px !important;
+    color: var(--gray-500) !important;
+    font-size: 13px;
+    background: transparent !important;
+}
+
+#user-tools a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+}
+
+#user-tools a:hover {
+    text-decoration: underline !important;
+}
+
+/* ── Content ── */
+#content {
+    padding: 24px !important;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#content h1 {
+    color: var(--gray-900) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+    letter-spacing: -0.3px;
+}
+
+/* ── Breadcrumbs ── */
+div.breadcrumbs {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px;
+    padding: 10px 16px !important;
+    margin-bottom: 16px;
+    color: var(--gray-500) !important;
+    font-size: 13px;
+}
+
+div.breadcrumbs a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+}
+
+/* ── Module ── */
+.module {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    margin-bottom: 16px !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.module h2,
+.module caption {
+    background: var(--gray-50) !important;
+    color: var(--gray-700) !important;
+    padding: 12px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--gray-200) !important;
+    margin: 0 !important;
+}
+
+/* ── Tables ── */
+table {
+    width: 100%;
+    border-collapse: collapse !important;
+}
+
+table thead th {
+    background: var(--gray-50) !important;
+    color: var(--gray-500) !important;
+    padding: 10px 14px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--gray-200) !important;
+    text-align: left;
+}
+
+table thead th a {
+    color: var(--gray-500) !important;
+    text-decoration: none !important;
+}
+
+table thead th a:hover {
+    color: var(--gray-900) !important;
+}
+
+table tbody tr {
+    border-bottom: 1px solid var(--gray-100) !important;
+}
+
+table tbody tr:hover {
+    background: var(--gray-50) !important;
+}
+
+table tbody tr td,
+table tbody tr th {
+    padding: 10px 14px !important;
+    color: var(--gray-700) !important;
+    font-size: 13px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--gray-100) !important;
+}
+
+#result_list tr.row1,
+table tr.row1 {
+    background: transparent !important;
+}
+
+#result_list tr.row2,
+table tr.row2 {
+    background: transparent !important;
+}
+
+/* ── Links ── */
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+table a,
+#result_list a,
+#changelist a {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+}
+
+table a:hover,
+#result_list a:hover,
+#changelist a:hover {
+    text-decoration: underline !important;
+}
+
+/* ── Changelist Actions ── */
+#changelist .actions {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px;
+    padding: 10px 16px !important;
+    margin-bottom: 12px;
+}
+
+#changelist .actions label,
+#changelist .actions span {
+    color: var(--gray-600) !important;
+    font-size: 13px;
+}
+
+/* ── Filter Sidebar ── */
+#changelist-filter {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#changelist-filter h2 {
+    background: var(--gray-50) !important;
+    color: var(--gray-700) !important;
+    padding: 12px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#changelist-filter h3 {
+    color: var(--gray-400) !important;
+    padding: 10px 16px 4px !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 !important;
+}
+
+#changelist-filter li {
+    list-style: none !important;
+}
+
+#changelist-filter li a {
+    color: var(--gray-600) !important;
+    display: block;
+    padding: 5px 16px !important;
+    font-size: 13px;
+}
+
+#changelist-filter li a:hover {
+    color: var(--accent) !important;
+    text-decoration: none !important;
+    background: var(--gray-50) !important;
+}
+
+#changelist-filter li.selected a {
+    color: var(--accent) !important;
+    font-weight: 600;
+}
+
+/* ── Forms ── */
+.form-row {
+    padding: 10px 16px !important;
+    border-bottom: 1px solid var(--gray-100) !important;
+    color: var(--gray-800) !important;
+}
+
+.form-row label {
+    color: var(--gray-600) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+}
+
+.help,
+p.help,
+.form-row .help {
+    color: var(--gray-400) !important;
+    font-size: 12px !important;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-300) !important;
+    border-radius: 4px !important;
+    color: var(--gray-800) !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+/* ── Buttons ── */
+input[type="submit"],
+button,
+.submit-row input,
+.button,
+a.button {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    box-shadow: none !important;
+}
+
+input[type="submit"]:hover,
+button:hover,
+.submit-row input:hover,
+.button:hover,
+a.button:hover {
+    background: var(--accent-hover) !important;
+}
+
+.submit-row input.default,
+input.default {
+    background: var(--green) !important;
+}
+
+.submit-row input.default:hover,
+input.default:hover {
+    background: #15803d !important;
+}
+
+.deletelink,
+a.deletelink {
+    background: var(--red) !important;
+    color: #fff !important;
+    border-radius: 4px !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+}
+
+.deletelink:hover,
+a.deletelink:hover {
+    background: #b91c1c !important;
+}
+
+/* ── Submit Row ── */
+.submit-row {
+    background: var(--gray-50) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    margin-top: 16px;
+}
+
+/* ── Inline ── */
+.inline-group {
+    background: transparent !important;
+    border: none !important;
+}
+
+.inline-related {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    margin-bottom: 8px !important;
+}
+
+.inline-related h3 {
+    background: var(--gray-50) !important;
+    color: var(--gray-700) !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* ── Messages ── */
+.messagelist {
+    padding: 0 24px !important;
+    margin: 0 !important;
+}
+
+.messagelist li {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    padding: 10px 16px !important;
+    margin: 8px 0 !important;
+    color: var(--gray-800) !important;
+    font-size: 13px;
+}
+
+.messagelist li.success {
+    border-left: 3px solid var(--green) !important;
+}
+
+.messagelist li.error {
+    border-left: 3px solid var(--red) !important;
+}
+
+.messagelist li.warning {
+    border-left: 3px solid var(--amber) !important;
+}
+
+/* ── Object Tools ── */
+.object-tools {
+    margin: 0 0 16px !important;
+}
+
+.object-tools li {
+    margin-left: 6px !important;
+}
+
+.object-tools a {
+    background: var(--white) !important;
+    color: var(--gray-700) !important;
+    border: 1px solid var(--gray-300) !important;
+    border-radius: 4px !important;
+    padding: 6px 14px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+.object-tools a:hover {
+    background: var(--gray-50) !important;
+    border-color: var(--gray-400) !important;
+}
+
+.object-tools a.addlink {
+    background: var(--green) !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+/* ── Pagination ── */
+.paginator {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    padding: 10px 16px !important;
+    color: var(--gray-500) !important;
+    font-size: 13px;
+}
+
+.paginator a {
+    color: var(--accent) !important;
+}
+
+/* ── Search ── */
+#toolbar {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 12px;
+}
+
+#toolbar form {
+    display: flex;
+    gap: 6px;
+}
+
+#searchbar {
+    flex: 1;
+    background: var(--white) !important;
+    border: 1px solid var(--gray-300) !important;
+}
+
+/* ── Login ── */
+body.login {
+    background: var(--gray-50) !important;
+}
+
+body.login #container {
+    background: transparent !important;
+}
+
+body.login #header {
+    background: transparent !important;
+    border: none !important;
+}
+
+body.login #content {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 8px !important;
+    padding: 32px !important;
+    max-width: 380px;
+    margin: 50px auto !important;
+}
+
+/* ── Fieldset ── */
+fieldset {
+    background: var(--white) !important;
+    border: 1px solid var(--gray-200) !important;
+    border-radius: 6px !important;
+    margin-bottom: 16px;
+}
+
+/* ── Misc ── */
+.required {
+    color: var(--red) !important;
+}
+
+.errorlist li {
+    color: var(--red) !important;
+    font-size: 12px;
+}
+
+.addlink {
+    color: var(--green) !important;
+}
+
+.changelink {
+    color: var(--accent) !important;
+}
+
+small,
+.small {
+    color: var(--gray-400) !important;
+}
+
+#footer {
+    display: none;
+}
+
+.action-checkbox-column {
+    width: 30px;
+    text-align: center !important;
+}
+
+/* ── Header sticky ── */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* ── Content related sidebar ── */
+#content-related .module {
+    background: var(--white) !important;
+}
+
+/* ── Tabular inline ── */
+.tabular .module {
+    background: var(--white) !important;
+}
+
+.tabular .original p {
+    color: var(--gray-500) !important;
+}
+
+/* ── Recent Actions ── */
+#recent-actions-module li {
+    border-bottom: 1px solid var(--gray-100) !important;
+    padding: 8px 16px !important;
+}
+
+#recent-actions-module .actiontime {
+    color: var(--gray-400) !important;
+    font-size: 11px;
+}
+
+/* ── File Input ── */
+input[type="file"] {
+    color: var(--gray-600) !important;
+    font-size: 13px;
+}
+
+/* ── Related Widget ── */
+.related-widget-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.related-widget-wrapper select {
+    flex: 1;
+}

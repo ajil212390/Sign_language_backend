@@ -1,0 +1,21 @@
+/* Quiz Admin — Minimalist Styles */
+
+/* Highlight correct answer row */
+.inline-related.correct-answer {
+    background: #f0fdf4 !important;
+    border-left: 3px solid #16a34a !important;
+}
+
+.inline-related.correct-answer .field-text input {
+    color: #16a34a !important;
+    font-weight: 600;
+}
+
+.inline-related:not(.correct-answer) {
+    border-left: 3px solid transparent;
+}
+
+/* Checkbox accent */
+.inline-related .field-is_correct input[type="checkbox"]:checked {
+    accent-color: #16a34a;
+}

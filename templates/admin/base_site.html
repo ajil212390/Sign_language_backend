@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ title }} | Sign Language Admin{% endblock %}
+
+{% block extrastyle %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'sign_admin:dashboard' %}">Sign Language Admin</a>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+<div class="top-nav-bar">
+    <a href="{% url 'sign_admin:dashboard' %}" class="nav-link">Dashboard</a>
+    <a href="{% url 'sign_admin:lessons_page' %}" class="nav-link">Lessons</a>
+    <a href="{% url 'sign_admin:quizzes_page' %}" class="nav-link">Quizzes</a>
+    <a href="{% url 'sign_admin:quizzes_quizresult_changelist' %}" class="nav-link">Results</a>
+    <a href="{% url 'sign_admin:auth_user_changelist' %}" class="nav-link">Users</a>
+</div>
+{% endblock %}

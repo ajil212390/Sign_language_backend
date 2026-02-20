@@ -1,0 +1,53 @@
+{% extends "panel/base.html" %}
+
+{% block title %}Results{% endblock %}
+{% block page_title %}Quiz Results{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Attempts</div><div class="stat-number">{{ total }}</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Score</div><div class="stat-number">{{ avg_score }}%</div></div>
+    <div class="stat-card"><div class="stat-label">Passed (≥70%)</div><div class="stat-number">{{ passed }}</div></div>
+    <div class="stat-card"><div class="stat-label">Failed (<40%)</div><div class="stat-number">{{ failed }}</div></div>
+</div>
+
+<div class="card">
+    <div class="card-header">All Results</div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Quiz</th>
+                    <th>Lesson</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td><strong>{{ r.user.username }}</strong></td>
+                    <td><a href="{% url 'panel:quiz_detail' r.quiz.pk %}">{{ r.quiz.title }}</a></td>
+                    <td>{{ r.quiz.lesson.title }}</td>
+                    <td>{{ r.score }}/{{ r.total }}</td>
+                    <td>
+                        {% if r.percentage >= 70 %}
+                            <span class="tag tag-green">{{ r.percentage }}%</span>
+                        {% elif r.percentage >= 40 %}
+                            <span class="tag tag-amber">{{ r.percentage }}%</span>
+                        {% else %}
+                            <span class="tag tag-red">{{ r.percentage }}%</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ r.completed_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6"><div class="empty-state">No quiz results yet</div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

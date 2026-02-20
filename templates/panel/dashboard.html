@@ -1,0 +1,113 @@
+{% extends "panel/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Users</div>
+        <div class="stat-number">{{ total_users }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Lessons</div>
+        <div class="stat-number">{{ total_lessons }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Published</div>
+        <div class="stat-number">{{ published_lessons }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Quizzes</div>
+        <div class="stat-number">{{ total_quizzes }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Attempts</div>
+        <div class="stat-number">{{ total_attempts }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Avg Score</div>
+        <div class="stat-number">{{ avg_score }}%</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-header">Recent Users</div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead><tr><th>Username</th><th>Email</th><th>Joined</th></tr></thead>
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td><strong>{{ user.username }}</strong></td>
+                        <td>{{ user.email|default:"—" }}</td>
+                        <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3"><div class="empty-state">No users yet</div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Recent Quiz Results</div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead><tr><th>User</th><th>Quiz</th><th>Score</th></tr></thead>
+                <tbody>
+                    {% for r in recent_results %}
+                    <tr>
+                        <td>{{ r.user.username }}</td>
+                        <td>{{ r.quiz.title }}</td>
+                        <td>
+                            {% if r.percentage >= 70 %}
+                                <span class="tag tag-green">{{ r.score }}/{{ r.total }}</span>
+                            {% elif r.percentage >= 40 %}
+                                <span class="tag tag-amber">{{ r.score }}/{{ r.total }}</span>
+                            {% else %}
+                                <span class="tag tag-red">{{ r.score }}/{{ r.total }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3"><div class="empty-state">No results yet</div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Lessons by Category</div>
+        <div class="card-body">
+            {% for name, count in categories.items %}
+            <div class="progress-bar-row">
+                <span class="pb-label">{{ name }}</span>
+                <div class="pb-track">
+                    <div class="pb-fill {% if name == 'Alphabet' %}fill-blue{% elif name == 'Number' %}fill-green{% elif name == 'Word' %}fill-amber{% else %}fill-purple{% endif %}" style="width: {% if total_lessons %}{% widthratio count total_lessons 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+                <span class="pb-count">{{ count }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Quizzes by Difficulty</div>
+        <div class="card-body">
+            {% for name, count in difficulties.items %}
+            <div class="progress-bar-row">
+                <span class="pb-label">{{ name }}</span>
+                <div class="pb-track">
+                    <div class="pb-fill {% if name == 'Easy' %}fill-green{% elif name == 'Medium' %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if total_quizzes %}{% widthratio count total_quizzes 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+                <span class="pb-count">{{ count }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

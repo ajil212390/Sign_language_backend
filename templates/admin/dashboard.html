@@ -1,0 +1,281 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Dashboard — Sign Language Admin{% endblock %}
+
+{% block content %}
+<style>
+    .dashboard {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        padding: 20px 16px;
+        text-align: center;
+    }
+
+    .stat-card .number {
+        font-size: 32px;
+        font-weight: 700;
+        color: #171717;
+        margin: 4px 0;
+    }
+
+    .stat-card .label {
+        font-size: 11px;
+        color: #737373;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #404040;
+        margin: 28px 0 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e5e5e5;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .info-card {
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        padding: 20px;
+    }
+
+    .info-card h3 {
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: #525252;
+        font-weight: 600;
+    }
+
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .dash-table th {
+        text-align: left;
+        padding: 8px 10px;
+        color: #737373;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .dash-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #f5f5f5;
+        font-size: 13px;
+        color: #404040;
+    }
+
+    .dash-table strong {
+        color: #171717;
+        font-weight: 600;
+    }
+
+    .badge {
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-amber { background: #fef3c7; color: #d97706; }
+    .badge-red { background: #fee2e2; color: #dc2626; }
+
+    .progress-row {
+        display: flex;
+        align-items: center;
+        margin: 8px 0;
+    }
+
+    .progress-row .name {
+        width: 80px;
+        font-size: 13px;
+        color: #525252;
+        font-weight: 500;
+    }
+
+    .progress-row .bar {
+        flex: 1;
+        height: 8px;
+        background: #f5f5f5;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 0 10px;
+    }
+
+    .progress-row .bar-fill {
+        height: 100%;
+        border-radius: 4px;
+    }
+
+    .progress-row .count {
+        font-size: 13px;
+        color: #737373;
+        font-weight: 600;
+        min-width: 20px;
+        text-align: right;
+    }
+
+    .fill-blue { background: #2563eb; }
+    .fill-green { background: #16a34a; }
+    .fill-amber { background: #d97706; }
+    .fill-purple { background: #7c3aed; }
+    .fill-red { background: #dc2626; }
+
+    .empty-state {
+        text-align: center;
+        padding: 24px;
+        color: #a3a3a3;
+        font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+        .info-grid { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+</style>
+
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number">{{ total_users }}</div>
+            <div class="label">Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ total_lessons }}</div>
+            <div class="label">Lessons</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ published_lessons }}</div>
+            <div class="label">Published</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ draft_lessons }}</div>
+            <div class="label">Drafts</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ total_quizzes }}</div>
+            <div class="label">Quizzes</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ total_quiz_results }}</div>
+            <div class="label">Attempts</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">{{ avg_score }}%</div>
+            <div class="label">Avg Score</div>
+        </div>
+    </div>
+
+    <div class="section-title">Overview</div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Recent Users</h3>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>Username</th><th>Email</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td><strong>{{ user.username }}</strong></td>
+                        <td>{{ user.email|default:"—" }}</td>
+                        <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3"><div class="empty-state">No users yet</div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-card">
+            <h3>Recent Quiz Results</h3>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>User</th><th>Quiz</th><th>Score</th></tr>
+                </thead>
+                <tbody>
+                    {% for result in recent_results %}
+                    <tr>
+                        <td><strong>{{ result.user.username }}</strong></td>
+                        <td>{{ result.quiz.title }}</td>
+                        <td>
+                            {% if result.percentage >= 70 %}
+                                <span class="badge badge-green">{{ result.score }}/{{ result.total }}</span>
+                            {% elif result.percentage >= 40 %}
+                                <span class="badge badge-amber">{{ result.score }}/{{ result.total }}</span>
+                            {% else %}
+                                <span class="badge badge-red">{{ result.score }}/{{ result.total }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3"><div class="empty-state">No results yet</div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-card">
+            <h3>Lessons by Category</h3>
+            {% for name, count in categories.items %}
+            <div class="progress-row">
+                <span class="name">{{ name }}</span>
+                <div class="bar">
+                    <div class="bar-fill {% if name == 'Alphabet' %}fill-blue{% elif name == 'Number' %}fill-green{% elif name == 'Word' %}fill-amber{% else %}fill-purple{% endif %}" style="width: {% if total_lessons %}{% widthratio count total_lessons 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+                <span class="count">{{ count }}</span>
+            </div>
+            {% empty %}
+            <div class="empty-state">No lessons yet</div>
+            {% endfor %}
+        </div>
+
+        <div class="info-card">
+            <h3>Quizzes by Difficulty</h3>
+            {% for name, count in difficulties.items %}
+            <div class="progress-row">
+                <span class="name">{{ name }}</span>
+                <div class="bar">
+                    <div class="bar-fill {% if name == 'Easy' %}fill-green{% elif name == 'Medium' %}fill-amber{% else %}fill-red{% endif %}" style="width: {% if total_quizzes %}{% widthratio count total_quizzes 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+                <span class="count">{{ count }}</span>
+            </div>
+            {% empty %}
+            <div class="empty-state">No quizzes yet</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

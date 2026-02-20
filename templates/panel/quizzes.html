@@ -1,0 +1,84 @@
+{% extends "panel/base.html" %}
+
+{% block title %}Quizzes{% endblock %}
+{% block page_title %}Quizzes{% endblock %}
+
+{% block topbar_actions %}
+<a href="{% url 'panel:quiz_add' %}" class="btn btn-primary">+ Add Quiz</a>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .filter-bar {
+        display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .filter-btn {
+        padding: 6px 14px; border: 1px solid #e5e5e5; border-radius: 4px;
+        background: #fff; color: #525252; font-size: 12px; font-weight: 500; text-decoration: none;
+    }
+    .filter-btn:hover, .filter-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+    .quiz-item {
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        padding: 16px 18px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .quiz-item:hover { border-color: #d4d4d4; }
+    .qi-info { flex: 1; }
+    .qi-title { font-size: 15px; font-weight: 600; color: #171717; margin-bottom: 2px; }
+    .qi-title a { color: #171717; text-decoration: none; }
+    .qi-title a:hover { color: #2563eb; }
+    .qi-sub { font-size: 12px; color: #737373; margin-bottom: 8px; }
+    .qi-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+    .qi-stat { text-align: center; min-width: 60px; }
+    .qi-stat-num { font-size: 22px; font-weight: 700; color: #171717; }
+    .qi-stat-label { font-size: 10px; color: #a3a3a3; text-transform: uppercase; letter-spacing: 0.5px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total</div><div class="stat-number">{{ total }}</div></div>
+    <div class="stat-card"><div class="stat-label">Easy</div><div class="stat-number">{{ easy }}</div></div>
+    <div class="stat-card"><div class="stat-label">Medium</div><div class="stat-number">{{ medium }}</div></div>
+    <div class="stat-card"><div class="stat-label">Hard</div><div class="stat-number">{{ hard }}</div></div>
+    <div class="stat-card"><div class="stat-label">Attempts</div><div class="stat-number">{{ total_attempts }}</div></div>
+</div>
+
+<div class="filter-bar">
+    <a href="{% url 'panel:quizzes' %}" class="filter-btn {% if not current_filter %}active{% endif %}">All</a>
+    <a href="?difficulty=easy" class="filter-btn {% if current_filter == 'easy' %}active{% endif %}">Easy</a>
+    <a href="?difficulty=medium" class="filter-btn {% if current_filter == 'medium' %}active{% endif %}">Medium</a>
+    <a href="?difficulty=hard" class="filter-btn {% if current_filter == 'hard' %}active{% endif %}">Hard</a>
+</div>
+
+{% for quiz in quizzes %}
+<div class="quiz-item">
+    <div class="qi-info">
+        <div class="qi-title"><a href="{% url 'panel:quiz_detail' quiz.pk %}">{{ quiz.title }}</a></div>
+        <div class="qi-sub">Lesson: {{ quiz.lesson.title }}</div>
+        <div class="qi-meta">
+            {% if quiz.difficulty == 'easy' %}
+                <span class="tag tag-green">Easy</span>
+            {% elif quiz.difficulty == 'medium' %}
+                <span class="tag tag-amber">Medium</span>
+            {% else %}
+                <span class="tag tag-red">Hard</span>
+            {% endif %}
+            <span class="tag tag-gray">{{ quiz.questions.count }} questions</span>
+        </div>
+    </div>
+    <div class="qi-stat">
+        <div class="qi-stat-num">{{ quiz.results.count }}</div>
+        <div class="qi-stat-label">Attempts</div>
+    </div>
+</div>
+{% empty %}
+<div class="empty-state">No quizzes yet. Create your first quiz!</div>
+{% endfor %}
+{% endblock %}
